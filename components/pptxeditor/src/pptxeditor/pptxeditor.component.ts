@@ -5,7 +5,7 @@ import { PptxEditor } from '@syncfusion/ej2-pptxeditor';
 
 
 export const inputs: string[] = ['ariaLabel','canRedo','canStartSlideShow','canUndo','chartRenderer','className','documentContent','documentPath','enableCopy','enableDownload','enableMagnification','enableNavigation','enablePersistence','enablePrint','enableRtl','enableSlideShow','enableTextSelection','enableThumbnail','enableToolbar','externalImagePolicy','fileName','fontResolution','fontSubstitutions','height','id','isLoading','isReady','locale','maxCompressionRatio','maxSinglePartBytes','maxUncompressedBytes','maxZipEntries','ribbonLayout','role','slideIndex','tabIndex','theme','thumbnailPanelVisible','thumbnailPanelWidth','watermarkText','width','zoom'];
-export const outputs: string[] = ['created','currentSlideChanged','currentSlideNotesChanged','destroyed','documentLoad','hyperlinkClick','loadFailed','loadProgress','notesPaneClosed','notesPaneOpened','presentationEnded','presentationStarted','presenterViewClosed','presenterViewOpened','slideChange','slideChanged','unsupportedElement','zoomChange','slideIndexChange','thumbnailPanelVisibleChange'];
+export const outputs: string[] = ['created','currentSlideChanged','currentSlideNotesChanged','destroyed','documentLoad','hyperlinkClick','keyDown','loadFailed','loadProgress','notesPaneClosed','notesPaneOpened','presentationEnded','presentationStarted','presenterViewClosed','presenterViewOpened','slideChange','slideChanged','unsupportedElement','zoomChange','slideIndexChange','thumbnailPanelVisibleChange'];
 export const twoWays: string[] = ['slideIndex', 'thumbnailPanelVisible'];
 
 /**
@@ -34,6 +34,7 @@ export class PptxEditorComponent extends PptxEditor implements IComponentBase {
 	declare destroyed: any;
 	declare documentLoad: any;
 	declare hyperlinkClick: any;
+	declare keyDown: any;
 	declare loadFailed: any;
 	declare loadProgress: any;
 	declare notesPaneClosed: any;

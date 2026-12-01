@@ -2,13 +2,14 @@
 
 ## [Unreleased]
 
-## 35.2.14 (2026-11-26)
+## 35.2.15 (2026-12-01)
 
 ### Spreadsheet
 
 #### Bug fixes
 
-- `#I891180` - Issue with "author of notes is not preserved when saving the workbook client-side" has been resolved.
+- `#I8955700` - Issue with "modern Excel formulas containing `_xlfn.`, `_xlws.`, and `_xlpm.` prefixes returning `#NAME?` errors during client-side workbook import" has been resolved.
+- `#I890439` - Issue with "spreadsheet viewport not scrolling properly to the last populated row after pasting large data in worksheets" has been resolved.
 
 ## 35.1.46 (2026-11-11)
 
@@ -1455,7 +1456,15 @@ The Spreadsheet is an user interactive component to organize and analyze data in
 - **Save:** Provides option to save spreadsheet data as excel file.
 - **RTL:** Provides right-to-left mode which aligns content in the spreadsheet component from right to left.
 - **Localization:** Provides inherent support to localize the UI.
-- **Accessibility:** Provides with built-in accessibility support which helps to access all the spreadsheet component features using the keyboard, screen readers, or other assistive technology devices.## 35.1.43 (2026-11-03)
+- **Accessibility:** Provides with built-in accessibility support which helps to access all the spreadsheet component features using the keyboard, screen readers, or other assistive technology devices.## 35.2.13 (2026-11-24)
+
+### Spreadsheet
+
+#### Bug fixes
+
+- `#I891180` - Issue with "author of notes is not preserved when saving the workbook client-side" has been resolved.
+
+## 35.1.43 (2026-11-03)
 
 ### Spreadsheet
 
