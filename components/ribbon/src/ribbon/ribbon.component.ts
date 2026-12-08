@@ -5,8 +5,8 @@ import { Template } from '@syncfusion/ej2-angular-base';
 import { RibbonTabsDirective } from './tabs.directive';
 import { RibbonContextualTabsDirective } from './contextualtabs.directive';
 
-export const inputs: string[] = ['activeLayout','backStageMenu','contextualTabs','cssClass','enableKeyTips','enablePersistence','enableRtl','fileMenu','helpPaneTemplate','hideLayoutSwitcher','isMinimized','launcherIconCss','layoutSwitcherKeyTip','locale','selectedTab','tabAnimation','tabs','width'];
-export const outputs: string[] = ['created','launcherIconClick','overflowPopupClose','overflowPopupOpen','ribbonCollapsing','ribbonExpanding','ribbonLayoutSwitched','tabSelected','tabSelecting'];
+export const inputs: string[] = ['activeLayout','backStageMenu','contextualTabs','cssClass','enableKeyTips','enablePersistence','enableRtl','enableWebMcp','fileMenu','helpPaneTemplate','hideLayoutSwitcher','isMinimized','launcherIconCss','layoutSwitcherKeyTip','locale','selectedTab','tabAnimation','tabs','webMcpSettings','width'];
+export const outputs: string[] = ['beforeWebMcpToolExecute','created','launcherIconClick','overflowPopupClose','overflowPopupOpen','ribbonCollapsing','ribbonExpanding','ribbonLayoutSwitched','tabSelected','tabSelecting'];
 export const twoWays: string[] = [''];
 
 /**
@@ -32,6 +32,7 @@ export const twoWays: string[] = [''];
 export class RibbonComponent extends Ribbon implements IComponentBase {
     public declare containerContext : any;
     public declare tagObjects: any;
+	declare beforeWebMcpToolExecute: any;
 	declare created: any;
 	declare launcherIconClick: any;
 	declare overflowPopupClose: any;
@@ -117,6 +118,12 @@ export class RibbonComponent extends Ribbon implements IComponentBase {
             } catch { }
         try {
                 let mod = this.injector.get('RibbonRibbonGallery');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
+                let mod = this.injector.get('RibbonWebMcpRibbon');
                 if(this.injectedModules.indexOf(mod) === -1) {
                     this.injectedModules.push(mod)
                 }

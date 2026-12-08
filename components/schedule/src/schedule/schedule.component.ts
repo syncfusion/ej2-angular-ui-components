@@ -173,6 +173,18 @@ export class ScheduleComponent extends Schedule implements IComponentBase {
                 }
             } catch { }
         try {
+                let mod = this.injector.get('ScheduleFixedRows');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
+                let mod = this.injector.get('ScheduleSummary');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
                 let mod = this.injector.get('ScheduleExcelExport');
                 if(this.injectedModules.indexOf(mod) === -1) {
                     this.injectedModules.push(mod)

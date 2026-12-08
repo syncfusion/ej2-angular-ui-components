@@ -6,7 +6,7 @@ import { HeaderRowDirective, HeaderRowsDirective } from './headerrows.directive'
 import { ToolbarItemDirective, ToolbarItemsDirective } from './toolbaritems.directive';
 import { ScheduleComponent } from './schedule.component';
 import { ScheduleModule } from './schedule.module';
-import {Day, Week, WorkWeek, Month, Year, Agenda, MonthAgenda, TimelineViews, TimelineMonth, TimelineYear, Resize, DragAndDrop, ExcelExport, ICalendarExport, ICalendarImport, Print, WebMcpScheduler} from '@syncfusion/ej2-schedule'
+import {Day, Week, WorkWeek, Month, Year, Agenda, MonthAgenda, TimelineViews, TimelineMonth, TimelineYear, Resize, DragAndDrop, FixedRows, Summary, ExcelExport, ICalendarExport, ICalendarImport, Print, WebMcpScheduler} from '@syncfusion/ej2-schedule'
 
 
 export const DayService: ValueProvider = { provide: 'ScheduleDay', useValue: Day};
@@ -21,6 +21,8 @@ export const TimelineMonthService: ValueProvider = { provide: 'ScheduleTimelineM
 export const TimelineYearService: ValueProvider = { provide: 'ScheduleTimelineYear', useValue: TimelineYear};
 export const ResizeService: ValueProvider = { provide: 'ScheduleResize', useValue: Resize};
 export const DragAndDropService: ValueProvider = { provide: 'ScheduleDragAndDrop', useValue: DragAndDrop};
+export const FixedRowsService: ValueProvider = { provide: 'ScheduleFixedRows', useValue: FixedRows};
+export const SummaryService: ValueProvider = { provide: 'ScheduleSummary', useValue: Summary};
 export const ExcelExportService: ValueProvider = { provide: 'ScheduleExcelExport', useValue: ExcelExport};
 export const ICalendarExportService: ValueProvider = { provide: 'ScheduleICalendarExport', useValue: ICalendarExport};
 export const ICalendarImportService: ValueProvider = { provide: 'ScheduleICalendarImport', useValue: ICalendarImport};
@@ -48,6 +50,8 @@ export const WebMcpSchedulerService: ValueProvider = { provide: 'ScheduleWebMcpS
         TimelineYearService,
         ResizeService,
         DragAndDropService,
+        FixedRowsService,
+        SummaryService,
         ExcelExportService,
         ICalendarExportService,
         ICalendarImportService,

@@ -5,5 +5,5 @@ export {RibbonTabDirective,RibbonTabsDirective} from './ribbon/tabs.directive';
 export {RibbonContextualTabDirective,RibbonContextualTabsDirective} from './ribbon/contextualtabs.directive';
 export { RibbonComponent} from './ribbon/ribbon.component';
 export { RibbonModule } from './ribbon/ribbon.module';
-export { RibbonAllModule, RibbonButtonService, RibbonDropDownService, RibbonSplitButtonService, RibbonCheckBoxService, RibbonColorPickerService, RibbonComboBoxService, RibbonGroupButtonService, RibbonFileMenuService, RibbonBackstageService, RibbonKeyTipService, RibbonContextualTabService, RibbonGalleryService } from './ribbon/ribbon-all.module';
+export { RibbonAllModule, RibbonButtonService, RibbonDropDownService, RibbonSplitButtonService, RibbonCheckBoxService, RibbonColorPickerService, RibbonComboBoxService, RibbonGroupButtonService, RibbonFileMenuService, RibbonBackstageService, RibbonKeyTipService, RibbonContextualTabService, RibbonGalleryService, WebMcpRibbonService } from './ribbon/ribbon-all.module';
 export * from '@syncfusion/ej2-ribbon';

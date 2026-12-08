@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## 35.2.17 (2026-12-08)
+
+### GanttChart
+
+#### Bug fixes
+
+- `F159354` - Issue in locale text of predecessor tooltip has been fixed.
+
 ## 35.2.15 (2026-12-01)
 
 ### GanttChart
@@ -25,10 +33,6 @@ To use this feature, inject the `ProgressLine` module using `Gantt.Inject(Progre
 Segment Tooltip provides detailed information for individual task segments when hovering over a segment. This improves task visibility and helps users quickly understand segment-specific details without additional interaction.
 
 To use this feature, enable the `showSegmentTooltip` through the `tooltipSettings` property.
-
-#### Bug fixes
-
-- `F159354` - Issue in locale text of predecessor tooltip has been fixed.
 
 ## 35.2.14 (2026-11-26)
 

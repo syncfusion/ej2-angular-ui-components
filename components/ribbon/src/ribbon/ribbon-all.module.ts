@@ -7,7 +7,7 @@ import { RibbonTabDirective, RibbonTabsDirective } from './tabs.directive';
 import { RibbonContextualTabDirective, RibbonContextualTabsDirective } from './contextualtabs.directive';
 import { RibbonComponent } from './ribbon.component';
 import { RibbonModule } from './ribbon.module';
-import {RibbonButton, RibbonDropDown, RibbonSplitButton, RibbonCheckBox, RibbonColorPicker, RibbonComboBox, RibbonGroupButton, RibbonFileMenu, RibbonBackstage, RibbonKeyTip, RibbonContextualTab, RibbonGallery} from '@syncfusion/ej2-ribbon'
+import {RibbonButton, RibbonDropDown, RibbonSplitButton, RibbonCheckBox, RibbonColorPicker, RibbonComboBox, RibbonGroupButton, RibbonFileMenu, RibbonBackstage, RibbonKeyTip, RibbonContextualTab, RibbonGallery, WebMcpRibbon} from '@syncfusion/ej2-ribbon'
 
 export const RibbonButtonService: ValueProvider = { provide: 'RibbonRibbonButton', useValue: RibbonButton};
 export const RibbonDropDownService: ValueProvider = { provide: 'RibbonRibbonDropDown', useValue: RibbonDropDown};
@@ -21,6 +21,7 @@ export const RibbonBackstageService: ValueProvider = { provide: 'RibbonRibbonBac
 export const RibbonKeyTipService: ValueProvider = { provide: 'RibbonRibbonKeyTip', useValue: RibbonKeyTip};
 export const RibbonContextualTabService: ValueProvider = { provide: 'RibbonRibbonContextualTab', useValue: RibbonContextualTab};
 export const RibbonGalleryService: ValueProvider = { provide: 'RibbonRibbonGallery', useValue: RibbonGallery};
+export const WebMcpRibbonService: ValueProvider = { provide: 'RibbonWebMcpRibbon', useValue: WebMcpRibbon};
 /**
  * NgModule definition for the Ribbon component with providers.
  */
@@ -41,7 +42,8 @@ export const RibbonGalleryService: ValueProvider = { provide: 'RibbonRibbonGalle
         RibbonBackstageService,
         RibbonKeyTipService,
         RibbonContextualTabService,
-        RibbonGalleryService
+        RibbonGalleryService,
+        WebMcpRibbonService
     ]
 })
 export class RibbonAllModule { }
