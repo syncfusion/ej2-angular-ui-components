@@ -78,8 +78,8 @@ export class AggregateColumnDirective extends ComplexBase<AggregateColumnDirecti
     /** 
      * Format is applied to a calculated value before it is displayed. 
      * Gets the format from the user, which can be standard or custom 
-     * [`number`](../../common/internationalization/#manipulating-numbers) 
-     * and [`date`](../../common/internationalization/#manipulating-numbers) formats.
+     * [`number`](../../common/internationalization#manipulating-numbers) 
+     * and [`date`](../../common/internationalization#manipulating-numbers) formats.
      * @asptype string
      * @blazortype string
      * @default null

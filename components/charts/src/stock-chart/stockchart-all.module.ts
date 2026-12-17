@@ -11,10 +11,11 @@ import { StockEventDirective, StockEventsDirective } from './stockevents.directi
 import { StockChartIndicatorDirective, StockChartIndicatorsDirective } from './indicators.directive';
 import { StockChartComponent } from './stockchart.component';
 import { StockChartModule } from './stockchart.module';
-import {StockLegend} from '@syncfusion/ej2-charts'
+import {StockLegend, DataGrouping} from '@syncfusion/ej2-charts'
 
 
 export const StockLegendService: ValueProvider = { provide: 'ChartsStockLegend', useValue: StockLegend};
+export const DataGroupingService: ValueProvider = { provide: 'ChartsDataGrouping', useValue: DataGrouping};
 
 /**
  * NgModule definition for the StockChart component with providers.
@@ -25,7 +26,8 @@ export const StockLegendService: ValueProvider = { provide: 'ChartsStockLegend',
         StockChartModule
     ],
     providers:[
-        StockLegendService
+        StockLegendService,
+        DataGroupingService
     ]
 })
 export class StockChartAllModule { }

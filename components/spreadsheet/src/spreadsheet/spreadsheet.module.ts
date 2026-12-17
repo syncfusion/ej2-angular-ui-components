@@ -9,6 +9,7 @@ import { ColumnDirective, ColumnsDirective } from './columns.directive';
 import { RangeDirective, RangesDirective } from './ranges.directive';
 import { ConditionalFormatDirective, ConditionalFormatsDirective } from './conditionalformats.directive';
 import { FormControlDirective, FormControlsDirective } from './formcontrols.directive';
+import { ShapeDirective, ShapesDirective } from './shapes.directive';
 import { SheetDirective, SheetsDirective } from './sheets.directive';
 import { DefinedNameDirective, DefinedNamesDirective } from './definednames.directive';
 import { SpreadsheetComponent } from './spreadsheet.component';
@@ -33,6 +34,8 @@ const SPREADSHEET_DIRECTIVES = [
         ConditionalFormatsDirective,
         FormControlDirective,
         FormControlsDirective,
+        ShapeDirective,
+        ShapesDirective,
         SheetDirective,
         SheetsDirective,
         DefinedNameDirective,

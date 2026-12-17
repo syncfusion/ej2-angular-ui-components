@@ -9,7 +9,7 @@ import { HolidayDirective, HolidaysDirective } from './holidays.directive';
 import { EventMarkerDirective, EventMarkersDirective } from './eventmarkers.directive';
 import { GanttComponent } from './gantt.component';
 import { GanttModule } from './gantt.module';
-import {Filter, Selection, Sort, Reorder, Resize, Edit, DayMarkers, Toolbar, ContextMenu, ExcelExport, RowDD, ColumnMenu, PdfExport, VirtualScroll, DomVirtualization, CriticalPath, ProgressLine, UndoRedo, Freeze, WebMcpGantt, SCurve, NotesEditor} from '@syncfusion/ej2-gantt'
+import {Filter, Selection, Sort, Reorder, Resize, Edit, DayMarkers, Toolbar, ContextMenu, ExcelExport, RowDD, ColumnMenu, PdfExport, VirtualScroll, CriticalPath, ProgressLine, UndoRedo, Freeze, SCurve, InactiveTask, NotesEditor, Aggregate, IcsExport} from '@syncfusion/ej2-gantt'
 
 
 export const FilterService: ValueProvider = { provide: 'GanttFilter', useValue: Filter};
@@ -26,14 +26,15 @@ export const RowDDService: ValueProvider = { provide: 'GanttRowDD', useValue: Ro
 export const ColumnMenuService: ValueProvider = { provide: 'GanttColumnMenu', useValue: ColumnMenu};
 export const PdfExportService: ValueProvider = { provide: 'GanttPdfExport', useValue: PdfExport};
 export const VirtualScrollService: ValueProvider = { provide: 'GanttVirtualScroll', useValue: VirtualScroll};
-export const DomVirtualizationService: ValueProvider = { provide: 'GanttDomVirtualization', useValue: DomVirtualization};
 export const CriticalPathService: ValueProvider = { provide: 'GanttCriticalPath', useValue: CriticalPath};
 export const ProgressLineService: ValueProvider = { provide: 'GanttProgressLine', useValue: ProgressLine};
 export const UndoRedoService: ValueProvider = { provide: 'GanttUndoRedo', useValue: UndoRedo};
 export const FreezeService: ValueProvider = { provide: 'GanttFreeze', useValue: Freeze};
-export const WebMcpGanttService: ValueProvider = { provide: 'GanttWebMcpGantt', useValue: WebMcpGantt};
 export const SCurveService: ValueProvider = { provide: 'GanttSCurve', useValue: SCurve};
+export const InactiveTaskService: ValueProvider = { provide: 'GanttInactiveTask', useValue: InactiveTask};
 export const NotesEditorService: ValueProvider = { provide: 'GanttNotesEditor', useValue: NotesEditor};
+export const AggregateService: ValueProvider = { provide: 'GanttAggregate', useValue: Aggregate};
+export const IcsExportService: ValueProvider = { provide: 'GanttIcsExport', useValue: IcsExport};
 
 /**
  * NgModule definition for the Gantt component with providers.
@@ -58,14 +59,15 @@ export const NotesEditorService: ValueProvider = { provide: 'GanttNotesEditor', 
         ColumnMenuService,
         PdfExportService,
         VirtualScrollService,
-        DomVirtualizationService,
         CriticalPathService,
         ProgressLineService,
         UndoRedoService,
         FreezeService,
-        WebMcpGanttService,
         SCurveService,
-        NotesEditorService
+        InactiveTaskService,
+        NotesEditorService,
+        AggregateService,
+        IcsExportService
     ]
 })
 export class GanttAllModule { }

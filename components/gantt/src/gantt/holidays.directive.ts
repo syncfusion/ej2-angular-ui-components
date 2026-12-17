@@ -3,7 +3,7 @@ import { ComplexBase, ArrayBase, setValue } from '@syncfusion/ej2-angular-base';
 
 
 
-let input: string[] = ['cssClass', 'from', 'label', 'to'];
+let input: string[] = ['cssClass', 'from', 'label', 'recurrence', 'to'];
 let outputs: string[] = [];
 /**
  * `e-holidays` directive represent a holidays collection in Gantt. 
@@ -54,6 +54,14 @@ export class HolidayDirective extends ComplexBase<HolidayDirective> {
      * @default null
      */
     public declare label: any;
+    /** 
+     * Defines the recurrence configuration for this holiday.
+     * 
+     * When omitted or `null`, the holiday is a one-time fixed-range rule.
+     *     
+     * @default null
+     */
+    public declare recurrence: any;
     /** 
      * Specifies the end date of the holiday.
      * 

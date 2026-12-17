@@ -6,6 +6,7 @@ import { SeriesDirective, SeriesCollectionDirective } from './series.directive';
 import { StripLineDirective, StripLinesDirective } from './striplines.directive';
 import { CategoryDirective, CategoriesDirective } from './categories.directive';
 import { MultiLevelLabelDirective, MultiLevelLabelsDirective } from './multilevellabels.directive';
+import { BreakDirective, BreaksDirective } from './breaks.directive';
 import { AxisDirective, AxesDirective } from './axes.directive';
 import { RowDirective, RowsDirective } from './rows.directive';
 import { ColumnDirective, ColumnsDirective } from './columns.directive';
@@ -29,6 +30,8 @@ const CHART_DIRECTIVES = [
         CategoriesDirective,
         MultiLevelLabelDirective,
         MultiLevelLabelsDirective,
+        BreakDirective,
+        BreaksDirective,
         AxisDirective,
         AxesDirective,
         RowDirective,

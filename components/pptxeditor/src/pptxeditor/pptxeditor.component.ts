@@ -4,8 +4,8 @@ import { PptxEditor } from '@syncfusion/ej2-pptxeditor';
 
 
 
-export const inputs: string[] = ['ariaLabel','canRedo','canStartSlideShow','canUndo','chartRenderer','className','documentContent','documentPath','enableCopy','enableDownload','enableMagnification','enableNavigation','enablePersistence','enablePrint','enableRtl','enableSlideShow','enableTextSelection','enableThumbnail','enableToolbar','externalImagePolicy','fileName','fontResolution','fontSubstitutions','height','id','isLoading','isReady','locale','maxCompressionRatio','maxSinglePartBytes','maxUncompressedBytes','maxZipEntries','ribbonLayout','role','slideIndex','tabIndex','theme','thumbnailPanelVisible','thumbnailPanelWidth','watermarkText','width','zoom'];
-export const outputs: string[] = ['created','currentSlideChanged','currentSlideNotesChanged','destroyed','documentLoad','hyperlinkClick','keyDown','loadFailed','loadProgress','notesPaneClosed','notesPaneOpened','presentationEnded','presentationStarted','presenterViewClosed','presenterViewOpened','slideChange','slideChanged','unsupportedElement','zoomChange','slideIndexChange','thumbnailPanelVisibleChange'];
+export const inputs: string[] = ['ariaLabel','canRedo','canStartSlideShow','canUndo','className','documentContent','documentPath','enableCopy','enableDownload','enableEditor','enableMagnification','enableNavigation','enablePersistence','enablePrint','enableRtl','enableSlideDragAndDrop','enableSlideShow','enableTextSelection','enableThumbnail','enableToolbar','fileName','height','id','locale','ribbonLayout','role','slideIndex','tabIndex','theme','thumbnailPanelVisible','thumbnailPanelWidth','watermarkText','width','zoom'];
+export const outputs: string[] = ['created','destroyed','documentLoad','historyChange','hyperlinkClick','keyDown','loadFailed','loadProgress','notesPaneClosed','notesPaneOpened','presentationEnded','presentationStarted','presenterViewClosed','presenterViewOpened','slideChange','slideChanged','unsupportedElement','zoomChange','slideIndexChange','thumbnailPanelVisibleChange'];
 export const twoWays: string[] = ['slideIndex', 'thumbnailPanelVisible'];
 
 /**
@@ -29,10 +29,9 @@ export class PptxEditorComponent extends PptxEditor implements IComponentBase {
     public declare context : any;
     public declare tagObjects: any;
 	declare created: any;
-	declare currentSlideChanged: any;
-	declare currentSlideNotesChanged: any;
 	declare destroyed: any;
 	declare documentLoad: any;
+	declare historyChange: any;
 	declare hyperlinkClick: any;
 	declare keyDown: any;
 	declare loadFailed: any;
@@ -88,6 +87,12 @@ export class PptxEditorComponent extends PptxEditor implements IComponentBase {
             } catch { }
         try {
                 let mod = this.injector.get('PptxEditorPrint');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
+                let mod = this.injector.get('PptxEditorEditor');
                 if(this.injectedModules.indexOf(mod) === -1) {
                     this.injectedModules.push(mod)
                 }

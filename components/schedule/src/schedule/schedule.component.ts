@@ -7,8 +7,8 @@ import { ResourcesDirective } from './resources.directive';
 import { HeaderRowsDirective } from './headerrows.directive';
 import { ToolbarItemsDirective } from './toolbaritems.directive';
 
-export const inputs: string[] = ['agendaDaysCount','allowClipboard','allowDragAndDrop','allowInline','allowKeyboardInteraction','allowMultiCellSelection','allowMultiDrag','allowMultiRowSelection','allowOverlap','allowResizing','allowSwiping','calendarMode','cellHeaderTemplate','cellTemplate','cssClass','currentTimeIndicatorSettings','currentView','dateFormat','dateHeaderTemplate','dateRangeTemplate','dayHeaderTemplate','editorFooterTemplate','editorHeaderTemplate','editorTemplate','enableAdaptiveUI','enableAllDayScroll','enableHtmlSanitizer','enablePersistence','enableRecurrenceValidation','enableRtl','enableWebMcp','endHour','eventDragArea','eventSettings','eventSpacing','firstDayOfWeek','firstMonthOfYear','group','groupSummary','headerIndentTemplate','headerRows','height','hideEmptyAgendaDays','locale','maxDate','minDate','monthHeaderTemplate','monthsCount','overscanCount','prerenderDialogs','quickInfoOnSelectionEnd','quickInfoTemplates','readonly','resourceHeaderTemplate','resources','rowAutoHeight','selectedDate','selectedResource','showHeaderBar','showQuickInfo','showTimeIndicator','showWeekNumber','showWeekend','startHour','summaryColumn','summaryRow','timeFormat','timeScale','timezone','timezoneDataSource','toolbarItems','views','webMcpSettings','weekRule','width','workDays','workHours','zoomLevel','zoomLevels'];
-export const outputs: string[] = ['actionBegin','actionComplete','actionFailure','beforePaste','beforePrint','beforeWebMcpToolExecute','cellClick','cellDoubleClick','created','dataBinding','dataBound','destroyed','drag','dragStart','dragStop','eventClick','eventDoubleClick','eventRendered','excelExport','hover','moreEventsClick','navigating','popupClose','popupOpen','renderCell','renderSummaryCell','resizeStart','resizeStop','resizing','select','summaryCellClick','tooltipOpen','virtualScrollStart','virtualScrollStop','currentViewChange','selectedDateChange'];
+export const inputs: string[] = ['agendaDaysCount','allowClipboard','allowDragAndDrop','allowInline','allowKeyboardInteraction','allowMultiCellSelection','allowMultiDrag','allowMultiRowSelection','allowOverlap','allowResizing','allowSwiping','calendarMode','cellHeaderTemplate','cellTemplate','cssClass','currentTimeIndicatorSettings','currentView','dateFormat','dateHeaderTemplate','dateRangeTemplate','dayHeaderTemplate','editorFooterTemplate','editorHeaderTemplate','editorTemplate','enableAdaptiveUI','enableAllDayScroll','enableHtmlSanitizer','enablePersistence','enableRecurrenceValidation','enableRtl','endHour','eventDragArea','eventDragRestriction','eventSettings','eventSpacing','firstDayOfWeek','firstMonthOfYear','group','groupSummary','headerIndentTemplate','headerRows','height','hideEmptyAgendaDays','locale','maxDate','minDate','monthHeaderTemplate','monthsCount','overscanCount','prerenderDialogs','quickInfoOnSelectionEnd','quickInfoTemplates','readonly','resourceHeaderTemplate','resources','rowAutoHeight','selectedDate','selectedResource','showHeaderBar','showQuickInfo','showTimeIndicator','showWeekNumber','showWeekend','startHour','summaryColumn','summaryRow','timeFormat','timeScale','timezone','timezoneDataSource','toolbarItems','undoRedoSettings','views','weekRule','width','workDays','workHours','zoomLevel','zoomLevels'];
+export const outputs: string[] = ['actionBegin','actionComplete','actionFailure','beforePaste','beforePrint','cellClick','cellDoubleClick','created','dataBinding','dataBound','destroyed','drag','dragStart','dragStop','eventClick','eventDoubleClick','eventRendered','excelExport','hover','moreEventsClick','navigating','popupClose','popupOpen','renderCell','renderSummaryCell','resizeStart','resizeStop','resizing','scrollChange','select','summaryCellClick','tooltipOpen','virtualScrollStart','virtualScrollStop','currentViewChange','selectedDateChange'];
 export const twoWays: string[] = ['currentView', 'selectedDate'];
 
 /**
@@ -59,7 +59,6 @@ export class ScheduleComponent extends Schedule implements IComponentBase {
 	declare actionFailure: any;
 	declare beforePaste: any;
 	declare beforePrint: any;
-	declare beforeWebMcpToolExecute: any;
 	declare cellClick: any;
 	declare cellDoubleClick: any;
 	declare created: any;
@@ -83,6 +82,7 @@ export class ScheduleComponent extends Schedule implements IComponentBase {
 	declare resizeStart: any;
 	declare resizeStop: any;
 	declare resizing: any;
+	declare scrollChange: any;
 	declare select: any;
 	declare summaryCellClick: any;
 	declare tooltipOpen: any;
@@ -185,6 +185,18 @@ export class ScheduleComponent extends Schedule implements IComponentBase {
                 }
             } catch { }
         try {
+                let mod = this.injector.get('ScheduleUndoRedo');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
+                let mod = this.injector.get('ScheduleScrollTracker');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
                 let mod = this.injector.get('ScheduleExcelExport');
                 if(this.injectedModules.indexOf(mod) === -1) {
                     this.injectedModules.push(mod)
@@ -204,12 +216,6 @@ export class ScheduleComponent extends Schedule implements IComponentBase {
             } catch { }
         try {
                 let mod = this.injector.get('SchedulePrint');
-                if(this.injectedModules.indexOf(mod) === -1) {
-                    this.injectedModules.push(mod)
-                }
-            } catch { }
-        try {
-                let mod = this.injector.get('ScheduleWebMcpScheduler');
                 if(this.injectedModules.indexOf(mod) === -1) {
                     this.injectedModules.push(mod)
                 }

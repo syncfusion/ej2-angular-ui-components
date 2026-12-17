@@ -4,6 +4,7 @@ export {SeriesDirective,SeriesCollectionDirective} from './chart/series.directiv
 export {StripLineDirective,StripLinesDirective} from './chart/striplines.directive';
 export {CategoryDirective,CategoriesDirective} from './chart/categories.directive';
 export {MultiLevelLabelDirective,MultiLevelLabelsDirective} from './chart/multilevellabels.directive';
+export {BreakDirective,BreaksDirective} from './chart/breaks.directive';
 export {AxisDirective,AxesDirective} from './chart/axes.directive';
 export {RowDirective,RowsDirective} from './chart/rows.directive';
 export {ColumnDirective,ColumnsDirective} from './chart/columns.directive';
@@ -13,7 +14,7 @@ export {SelectedDataIndexDirective,SelectedDataIndexesDirective} from './chart/s
 export {IndicatorDirective,IndicatorsDirective} from './chart/indicators.directive';
 export { ChartComponent} from './chart/chart.component';
 export { ChartModule } from './chart/chart.module';
-export { ChartAllModule, LineSeriesService, ScatterSeriesService, ColumnSeriesService, SplineSeriesService, SplineAreaSeriesService, StripLineService, AreaSeriesService, ScrollBarService, StepLineSeriesService, StepAreaSeriesService, StackingColumnSeriesService, StackingLineSeriesService, StackingAreaSeriesService, StackingStepAreaSeriesService, BarSeriesService, StackingBarSeriesService, RangeColumnSeriesService, BubbleSeriesService, TooltipService, CrosshairService, CategoryService, DateTimeService, LogarithmicService, LegendService, ZoomService, DataLabelService, SelectionService, ChartAnnotationService, HiloSeriesService, HiloOpenCloseSeriesService, WaterfallSeriesService, RangeAreaSeriesService, RangeStepAreaSeriesService, SplineRangeAreaSeriesService, CandleSeriesService, PolarSeriesService, RadarSeriesService, SmaIndicatorService, TmaIndicatorService, EmaIndicatorService, AccumulationDistributionIndicatorService, MacdIndicatorService, AtrIndicatorService, RsiIndicatorService, MomentumIndicatorService, StochasticIndicatorService, BollingerBandsService, BoxAndWhiskerSeriesService, HistogramSeriesService, ErrorBarService, TrendlinesService, DateTimeCategoryService, MultiColoredLineSeriesService, MultiColoredAreaSeriesService, MultiLevelLabelService, ParetoSeriesService, ExportService, DataEditingService, HighlightService, LastValueLabelService, SeriesLabelService, WebMcpChartService } from './chart/chart-all.module';
+export { ChartAllModule, LineSeriesService, ScatterSeriesService, ColumnSeriesService, SplineSeriesService, SplineAreaSeriesService, StripLineService, AreaSeriesService, ScrollBarService, StepLineSeriesService, StepAreaSeriesService, StackingColumnSeriesService, StackingLineSeriesService, StackingAreaSeriesService, StackingStepAreaSeriesService, BarSeriesService, StackingBarSeriesService, RangeColumnSeriesService, BubbleSeriesService, TooltipService, CrosshairService, CategoryService, DateTimeService, LogarithmicService, LegendService, ZoomService, DataLabelService, SelectionService, ChartAnnotationService, HiloSeriesService, HiloOpenCloseSeriesService, WaterfallSeriesService, RangeAreaSeriesService, RangeStepAreaSeriesService, SplineRangeAreaSeriesService, CandleSeriesService, PolarSeriesService, RadarSeriesService, SmaIndicatorService, TmaIndicatorService, EmaIndicatorService, AccumulationDistributionIndicatorService, MacdIndicatorService, AtrIndicatorService, RsiIndicatorService, MomentumIndicatorService, StochasticIndicatorService, BollingerBandsService, BoxAndWhiskerSeriesService, HistogramSeriesService, ErrorBarService, TrendlinesService, DateTimeCategoryService, MultiColoredLineSeriesService, MultiColoredAreaSeriesService, MultiLevelLabelService, ParetoSeriesService, ExportService, DataEditingService, HighlightService, LastValueLabelService, SeriesLabelService, BoostService, AxisBreakService } from './chart/chart-all.module';
 export {AccumulationSeriesDirective,AccumulationSeriesCollectionDirective} from './accumulation-chart/series.directive';
 export {AccumulationAnnotationDirective,AccumulationAnnotationsDirective} from './accumulation-chart/annotations.directive';
 export { AccumulationChartComponent} from './accumulation-chart/accumulationchart.component';
@@ -42,7 +43,7 @@ export {StockEventDirective,StockEventsDirective} from './stock-chart/stockevent
 export {StockChartIndicatorDirective,StockChartIndicatorsDirective} from './stock-chart/indicators.directive';
 export { StockChartComponent} from './stock-chart/stockchart.component';
 export { StockChartModule } from './stock-chart/stockchart.module';
-export { StockChartAllModule, StockLegendService } from './stock-chart/stockchart-all.module';
+export { StockChartAllModule, StockLegendService, DataGroupingService } from './stock-chart/stockchart-all.module';
 export {BulletRangeDirective,BulletRangeCollectionDirective} from './bullet-chart/ranges.directive';
 export { BulletChartComponent} from './bullet-chart/bulletchart.component';
 export { BulletChartModule } from './bullet-chart/bulletchart.module';

@@ -1,11 +1,12 @@
-import { Component, ElementRef, ViewContainerRef, Renderer2, Injector, ChangeDetectionStrategy, QueryList, ValueProvider, ContentChild } from '@angular/core';
-import { ComponentBase, ComponentMixins, IComponentBase, applyMixins, PropertyCollectionInfo, setValue } from '@syncfusion/ej2-angular-base';
+import { Component, ElementRef, ViewContainerRef, ValueProvider, Renderer2, Injector, ChangeDetectionStrategy, ChangeDetectorRef, forwardRef, ContentChild } from '@angular/core';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ComponentBase, IComponentBase, applyMixins, ComponentMixins, PropertyCollectionInfo, FormBase, setValue } from '@syncfusion/ej2-angular-base';
 import { FormRenderer } from '@syncfusion/ej2-form-renderer';
 
 import { CustomWidgetSettingsDirective } from './customwidgetsettings.directive';
 
 export const inputs: string[] = ['className','customWidgetSettings','dataModel','enableHtmlSanitizer','enablePersistence','enableRtl','layout','locale','schema'];
-export const outputs: string[] = ['buttonClick','change','created','failure','submit','dataModelChange'];
+export const outputs: string[] = ['focus', 'blur', 'buttonClick','change','created','failure','submit','dataModelChange'];
 export const twoWays: string[] = ['dataModel'];
 
 /**
@@ -18,16 +19,24 @@ export const twoWays: string[] = ['dataModel'];
     selector: '[ejs-form-renderer], ejs-form-renderer',
     inputs: inputs,
     outputs: outputs,
-    template: `<ng-content ></ng-content>`,
+    template: '',
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => FormRendererComponent),
+            multi: true
+        }
+    ],
     queries: {
         childCustomWidgetSettings: new ContentChild(CustomWidgetSettingsDirective)
     }
 })
-@ComponentMixins([ComponentBase])
+@ComponentMixins([ComponentBase, FormBase])
 export class FormRendererComponent extends FormRenderer implements IComponentBase {
-    public declare containerContext : any;
+    public formCompContext : any;
+    public formContext : any;
     public declare tagObjects: any;
 	declare buttonClick: any;
 	declare change: any;
@@ -35,10 +44,12 @@ export class FormRendererComponent extends FormRenderer implements IComponentBas
 	declare failure: any;
 	declare submit: any;
 	public declare dataModelChange: any;
-    public declare childCustomWidgetSettings: QueryList<CustomWidgetSettingsDirective>;
+    public declare childCustomWidgetSettings: any;
     public tags: string[] = ['customWidgetSettings'];
 
-    constructor(private ngEle: ElementRef, private srenderer: Renderer2, private viewContainerRef:ViewContainerRef, private injector: Injector) {
+    public declare focus: any;
+    public declare blur: any;
+    constructor(private ngEle: ElementRef, private srenderer: Renderer2, private viewContainerRef:ViewContainerRef, private injector: Injector, private cdr: ChangeDetectorRef) {
         super();
         this.element = this.ngEle.nativeElement;
         this.injectedModules = this.injectedModules || [];
@@ -46,24 +57,37 @@ export class FormRendererComponent extends FormRenderer implements IComponentBas
         this.registerEvents(outputs);
         this.addTwoWay.call(this, twoWays);
         setValue('currentInstance', this, this.viewContainerRef);
-        this.containerContext  = new ComponentBase();
+        this.formContext  = new FormBase();
+        this.formCompContext  = new ComponentBase();
+    }
+
+    public registerOnChange(registerFunction: (_: any) => void): void {
+    }
+
+    public registerOnTouched(registerFunction: () => void): void {
+    }
+
+    public writeValue(value: any): void {
+    }
+    
+    public setDisabledState(disabled: boolean): void {
     }
 
     public ngOnInit() {
-        this.containerContext.ngOnInit(this);
+        this.formCompContext.ngOnInit(this);
     }
 
     public ngAfterViewInit(): void {
-        this.containerContext.ngAfterViewInit(this);
+        this.formContext.ngAfterViewInit(this);
     }
 
     public ngOnDestroy(): void {
-        this.containerContext.ngOnDestroy(this);
+        this.formCompContext.ngOnDestroy(this);
     }
 
     public ngAfterContentChecked(): void {
         this.tagObjects[0].instance = this.childCustomWidgetSettings;
-        this.containerContext.ngAfterContentChecked(this);
+        this.formCompContext.ngAfterContentChecked(this);
     }
 
     public declare registerEvents: (eventList: string[]) => void;

@@ -44,12 +44,12 @@ export class AddDialogFieldDirective extends ComplexBase<AddDialogFieldDirective
     public declare type: any;
     /** 
      * Specifies the configuration properties for Grid, Notes editor, or TreeGrid controls within the Gantt edit dialog.
-     * @default null
+     * @default {}
      */
     public declare additionalParams: any;
     /** 
      * Specifies the edited column fields to be placed inside the tab.
-     * @default null
+     * @default []
      */
     public declare fields: any;
     /** 

@@ -6,7 +6,7 @@ import { HeaderRowDirective, HeaderRowsDirective } from './headerrows.directive'
 import { ToolbarItemDirective, ToolbarItemsDirective } from './toolbaritems.directive';
 import { ScheduleComponent } from './schedule.component';
 import { ScheduleModule } from './schedule.module';
-import {Day, Week, WorkWeek, Month, Year, Agenda, MonthAgenda, TimelineViews, TimelineMonth, TimelineYear, Resize, DragAndDrop, FixedRows, Summary, ExcelExport, ICalendarExport, ICalendarImport, Print, WebMcpScheduler} from '@syncfusion/ej2-schedule'
+import {Day, Week, WorkWeek, Month, Year, Agenda, MonthAgenda, TimelineViews, TimelineMonth, TimelineYear, Resize, DragAndDrop, FixedRows, Summary, UndoRedo, ScrollTracker, ExcelExport, ICalendarExport, ICalendarImport, Print} from '@syncfusion/ej2-schedule'
 
 
 export const DayService: ValueProvider = { provide: 'ScheduleDay', useValue: Day};
@@ -23,11 +23,12 @@ export const ResizeService: ValueProvider = { provide: 'ScheduleResize', useValu
 export const DragAndDropService: ValueProvider = { provide: 'ScheduleDragAndDrop', useValue: DragAndDrop};
 export const FixedRowsService: ValueProvider = { provide: 'ScheduleFixedRows', useValue: FixedRows};
 export const SummaryService: ValueProvider = { provide: 'ScheduleSummary', useValue: Summary};
+export const UndoRedoService: ValueProvider = { provide: 'ScheduleUndoRedo', useValue: UndoRedo};
+export const ScrollTrackerService: ValueProvider = { provide: 'ScheduleScrollTracker', useValue: ScrollTracker};
 export const ExcelExportService: ValueProvider = { provide: 'ScheduleExcelExport', useValue: ExcelExport};
 export const ICalendarExportService: ValueProvider = { provide: 'ScheduleICalendarExport', useValue: ICalendarExport};
 export const ICalendarImportService: ValueProvider = { provide: 'ScheduleICalendarImport', useValue: ICalendarImport};
 export const PrintService: ValueProvider = { provide: 'SchedulePrint', useValue: Print};
-export const WebMcpSchedulerService: ValueProvider = { provide: 'ScheduleWebMcpScheduler', useValue: WebMcpScheduler};
 
 /**
  * NgModule definition for the Schedule component with providers.
@@ -52,11 +53,12 @@ export const WebMcpSchedulerService: ValueProvider = { provide: 'ScheduleWebMcpS
         DragAndDropService,
         FixedRowsService,
         SummaryService,
+        UndoRedoService,
+        ScrollTrackerService,
         ExcelExportService,
         ICalendarExportService,
         ICalendarImportService,
-        PrintService,
-        WebMcpSchedulerService
+        PrintService
     ]
 })
 export class ScheduleAllModule { }

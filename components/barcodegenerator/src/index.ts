@@ -1,6 +1,6 @@
 export { BarcodeGeneratorComponent} from './barcode-generator/barcodegenerator.component';
 export { BarcodeGeneratorModule } from './barcode-generator/barcodegenerator.module';
-export { BarcodeGeneratorAllModule, WebMcpBarcodeService } from './barcode-generator/barcodegenerator-all.module';
+export { BarcodeGeneratorAllModule } from './barcode-generator/barcodegenerator-all.module';
 export { QRCodeGeneratorComponent} from './qrcode-generator/qrcodegenerator.component';
 export { QRCodeGeneratorModule } from './qrcode-generator/qrcodegenerator.module';
 export { QRCodeGeneratorAllModule } from './qrcode-generator/qrcodegenerator-all.module';
@@ -13,4 +13,7 @@ export { PDF417GeneratorAllModule } from './pdf417-generator/pdf417generator-all
 export { DotCodeGeneratorComponent} from './dotcode-generator/dotcodegenerator.component';
 export { DotCodeGeneratorModule } from './dotcode-generator/dotcodegenerator.module';
 export { DotCodeGeneratorAllModule } from './dotcode-generator/dotcodegenerator-all.module';
+export { AztecGeneratorComponent} from './aztec-generator/aztecgenerator.component';
+export { AztecGeneratorModule } from './aztec-generator/aztecgenerator.module';
+export { AztecGeneratorAllModule } from './aztec-generator/aztecgenerator-all.module';
 export * from '@syncfusion/ej2-barcode-generator';

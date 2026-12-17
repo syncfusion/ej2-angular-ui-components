@@ -2,7 +2,7 @@ import { NgModule, ValueProvider } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PptxEditorComponent } from './pptxeditor.component';
 import { PptxEditorModule } from './pptxeditor.module';
-import {Toolbar, ThumbnailView, Navigation, Magnification, SlideShow, Print} from '@syncfusion/ej2-pptxeditor'
+import {Toolbar, ThumbnailView, Navigation, Magnification, SlideShow, Print, Editor} from '@syncfusion/ej2-pptxeditor'
 
 
 export const ToolbarService: ValueProvider = { provide: 'PptxEditorToolbar', useValue: Toolbar};
@@ -11,6 +11,7 @@ export const NavigationService: ValueProvider = { provide: 'PptxEditorNavigation
 export const MagnificationService: ValueProvider = { provide: 'PptxEditorMagnification', useValue: Magnification};
 export const SlideShowService: ValueProvider = { provide: 'PptxEditorSlideShow', useValue: SlideShow};
 export const PrintService: ValueProvider = { provide: 'PptxEditorPrint', useValue: Print};
+export const EditorService: ValueProvider = { provide: 'PptxEditorEditor', useValue: Editor};
 
 /**
  * NgModule definition for the PptxEditor component with providers.
@@ -26,7 +27,8 @@ export const PrintService: ValueProvider = { provide: 'PptxEditorPrint', useValu
         NavigationService,
         MagnificationService,
         SlideShowService,
-        PrintService
+        PrintService,
+        EditorService
     ]
 })
 export class PptxEditorAllModule { }

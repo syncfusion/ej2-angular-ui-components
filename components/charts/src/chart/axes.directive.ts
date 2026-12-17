@@ -3,8 +3,9 @@ import { ComplexBase, ArrayBase, setValue } from '@syncfusion/ej2-angular-base';
 
 import { StripLinesDirective } from './striplines.directive';
 import { MultiLevelLabelsDirective } from './multilevellabels.directive';
+import { BreaksDirective } from './breaks.directive';
 
-let input: string[] = ['allowDecimals', 'border', 'coefficient', 'columnIndex', 'crossesAt', 'crossesInAxis', 'crosshairTooltip', 'description', 'desiredIntervals', 'edgeLabelPlacement', 'enableAutoIntervalOnZooming', 'enableScrollbarOnZooming', 'enableTrim', 'enableWrap', 'interval', 'intervalType', 'isIndexed', 'isInversed', 'labelFormat', 'labelIntersectAction', 'labelPadding', 'labelPlacement', 'labelPosition', 'labelRotation', 'labelStyle', 'labelTemplate', 'lineBreakAlignment', 'lineStyle', 'logBase', 'majorGridLines', 'majorTickLines', 'maximum', 'maximumLabelWidth', 'maximumLabels', 'minimum', 'minorGridLines', 'minorTickLines', 'minorTicksPerInterval', 'multiLevelLabels', 'name', 'opposedPosition', 'placeNextToAxisLine', 'plotOffset', 'plotOffsetBottom', 'plotOffsetLeft', 'plotOffsetRight', 'plotOffsetTop', 'rangePadding', 'rowIndex', 'scrollbarSettings', 'skeleton', 'skeletonType', 'span', 'startAngle', 'startFromZero', 'stripLines', 'tabIndex', 'tickPosition', 'title', 'titlePadding', 'titleRotation', 'titleStyle', 'valueType', 'visible', 'zoomFactor', 'zoomPosition'];
+let input: string[] = ['allowDecimals', 'border', 'breaks', 'coefficient', 'columnIndex', 'crossesAt', 'crossesInAxis', 'crosshairTooltip', 'description', 'desiredIntervals', 'edgeLabelPlacement', 'enableAutoIntervalOnZooming', 'enableScrollbarOnZooming', 'enableTrim', 'enableWrap', 'interval', 'intervalType', 'isIndexed', 'isInversed', 'labelFormat', 'labelIntersectAction', 'labelPadding', 'labelPlacement', 'labelPosition', 'labelRotation', 'labelStyle', 'labelTemplate', 'lineBreakAlignment', 'lineStyle', 'logBase', 'majorGridLines', 'majorTickLines', 'maximum', 'maximumLabelWidth', 'maximumLabels', 'minimum', 'minorGridLines', 'minorTickLines', 'minorTicksPerInterval', 'multiLevelLabels', 'name', 'opposedPosition', 'placeNextToAxisLine', 'plotOffset', 'plotOffsetBottom', 'plotOffsetLeft', 'plotOffsetRight', 'plotOffsetTop', 'rangePadding', 'rowIndex', 'scrollbarSettings', 'skeleton', 'skeletonType', 'span', 'startAngle', 'startFromZero', 'stripLines', 'tabIndex', 'tickPosition', 'title', 'titlePadding', 'titleRotation', 'titleStyle', 'valueType', 'visible', 'zoomFactor', 'zoomPosition'];
 let outputs: string[] = [];
 /**
  * Axis Directive
@@ -19,7 +20,8 @@ let outputs: string[] = [];
     standalone: true,
     queries: {
         childStripLines: new ContentChild(StripLinesDirective),
-        childMultiLevelLabels: new ContentChild(MultiLevelLabelsDirective)
+        childMultiLevelLabels: new ContentChild(MultiLevelLabelsDirective),
+        childBreaks: new ContentChild(BreaksDirective)
     }
 })
 export class AxisDirective extends ComplexBase<AxisDirective> {
@@ -27,7 +29,8 @@ export class AxisDirective extends ComplexBase<AxisDirective> {
 	
     public declare childStripLines: any;
     public declare childMultiLevelLabels: any;
-    public tags: string[] = ['stripLines', 'multiLevelLabels'];
+    public declare childBreaks: any;
+    public tags: string[] = ['stripLines', 'multiLevelLabels', 'breaks'];
     /** 
      * If set to `false`, the axis labels will not contain decimals. 
      * For example, when counting integers such as persons or hits on a web page, decimals are 
@@ -39,6 +42,11 @@ export class AxisDirective extends ComplexBase<AxisDirective> {
      * Configures the appearance of the border around multi-level labels, including the color, width, and type of the border.
      */
     public declare border: any;
+    /** 
+     * Specifies the collection of breaks for the axis. Each break removes a value range from the axis. 
+     * The `AxisBreak` module must be injected to use this property.
+     */
+    public declare breaks: any;
     /** 
      * The `coefficient` value adjusts the size of the polar radar chart's radius. A higher value increases the radius size, while a smaller value decreases it.
      * @default 100

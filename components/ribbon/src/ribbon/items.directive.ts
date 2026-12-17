@@ -3,7 +3,7 @@ import { ComplexBase, ArrayBase, setValue } from '@syncfusion/ej2-angular-base';
 import { Template } from '@syncfusion/ej2-angular-base';
 
 
-let input: string[] = ['activeSize', 'allowedSizes', 'buttonSettings', 'checkBoxSettings', 'colorPickerSettings', 'comboBoxSettings', 'cssClass', 'disabled', 'displayOptions', 'dropDownSettings', 'gallerySettings', 'groupButtonSettings', 'id', 'itemTemplate', 'keyTip', 'ribbonTooltipSettings', 'splitButtonSettings', 'type'];
+let input: string[] = ['activeSize', 'allowedSizes', 'buttonSettings', 'checkBoxSettings', 'colorPickerSettings', 'comboBoxSettings', 'cssClass', 'disabled', 'displayOptions', 'dropDownSettings', 'gallerySettings', 'groupButtonSettings', 'id', 'itemTemplate', 'keyTip', 'overflowPriority', 'ribbonTooltipSettings', 'splitButtonSettings', 'type'];
 let outputs: string[] = [];
 
 @Directive({
@@ -100,6 +100,13 @@ export class RibbonItemDirective extends ComplexBase<RibbonItemDirective> {
      * @default ''
      */
     public declare keyTip: any;
+    /** 
+     * Defines the order in which the item moves into overflow in simplified layout. 
+     * Applies only to tabs that have at least one group with group overflow enabled.
+     * @default 'OverflowFirst'
+     * @aspnumberenum 
+     */
+    public declare overflowPriority: any;
     /** 
      * Defines the settings for the tooltip of the item.
      * @default {}

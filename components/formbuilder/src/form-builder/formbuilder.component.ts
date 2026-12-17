@@ -4,8 +4,8 @@ import { FormBuilder } from '@syncfusion/ej2-form-builder';
 
 import { ToolboxItemSettingsDirective } from './toolboxitems.directive';
 
-export const inputs: string[] = ['allowExport','enableHtmlSanitizer','enablePersistence','enablePreview','enableRtl','formTemplates','locale','mode','schema','toolboxCategories','toolboxItems'];
-export const outputs: string[] = ['onFieldDragOver','onFieldDragStarted','onFieldDropped','onFieldPropertyChanged'];
+export const inputs: string[] = ['aiAssistantSettings','allowExport','designToolbarSettings','enableFileUploadImport','enableHtmlSanitizer','enableInlineEditing','enablePersistence','enablePreview','enableRtl','formTemplates','locale','mode','schema','toolboxCategories','toolboxItems'];
+export const outputs: string[] = ['aiAssistantPromptRequest','onFieldDragOver','onFieldDragStarted','onFieldDropped','onFieldPropertyChanged'];
 export const twoWays: string[] = [];
 
 /**
@@ -29,6 +29,7 @@ export const twoWays: string[] = [];
 export class FormBuilderComponent extends FormBuilder implements IComponentBase {
     public declare containerContext : any;
     public declare tagObjects: any;
+	declare aiAssistantPromptRequest: any;
 	declare onFieldDragOver: any;
 	declare onFieldDragStarted: any;
 	declare onFieldDropped: any;
@@ -40,6 +41,18 @@ export class FormBuilderComponent extends FormBuilder implements IComponentBase 
         super();
         this.element = this.ngEle.nativeElement;
         this.injectedModules = this.injectedModules || [];
+        try {
+                let mod = this.injector.get('Form-BuilderInlineEditing');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
+                let mod = this.injector.get('Form-BuilderAIAssistance');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
 
         this.registerEvents(outputs);
         this.addTwoWay.call(this, twoWays);

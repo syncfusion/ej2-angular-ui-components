@@ -4,8 +4,8 @@ import { WorkflowDesigner } from '@syncfusion/ej2-workflow-designer';
 
 
 
-export const inputs: string[] = ['aiAssistSettings','canvasToolbarSettings','connectionDefaults','enablePersistence','enableRtl','executionLogSettings','executionSettings','height','locale','propertyPanelSettings','stepCollectionSettings','stepDefaults','toolbarSettings','width','workflowSettings','workflowStepTemplate'];
-export const outputs: string[] = ['aiAssistCompleted','aiAssistFailed','approvalRequested','beforeConnect','beforeItemRemove','beforeRequestSend','beforeStepExecute','created','credentialRequested','customExecutionRequested','executionCompleted','executionStarted','executionStepCompleted','executionStepFailed','executionStepStarted','notifyRequested','selectionChanged','workflowChanged'];
+export const inputs: string[] = ['aiAssistSettings','canvasSettings','canvasToolbarSettings','enablePersistence','enableRtl','executionLogSettings','executionSettings','getConnectionDefaults','getStepDefaults','height','locale','propertyPanelSettings','stepPaletteSettings','stepTemplate','toolbarSettings','width'];
+export const outputs: string[] = ['aiAssistCompleted','aiAssistFailed','beforeConnect','beforeItemRemove','beforeRequestSend','beforeStepExecute','created','credentialRequested','customStepRequested','executionCompleted','executionStarted','executionStepCompleted','executionStepFailed','executionStepStarted','notificationRequested','selectionChanged','workflowChanged'];
 export const twoWays: string[] = [''];
 
 /**
@@ -30,20 +30,19 @@ export class WorkflowDesignerComponent extends WorkflowDesigner implements IComp
     public declare tagObjects: any;
 	declare aiAssistCompleted: any;
 	declare aiAssistFailed: any;
-	declare approvalRequested: any;
 	declare beforeConnect: any;
 	declare beforeItemRemove: any;
 	declare beforeRequestSend: any;
 	declare beforeStepExecute: any;
 	declare created: any;
 	declare credentialRequested: any;
-	declare customExecutionRequested: any;
+	declare customStepRequested: any;
 	declare executionCompleted: any;
 	declare executionStarted: any;
 	declare executionStepCompleted: any;
 	declare executionStepFailed: any;
 	declare executionStepStarted: any;
-	declare notifyRequested: any;
+	declare notificationRequested: any;
 	declare selectionChanged: any;
 	public declare workflowChanged: any;
 

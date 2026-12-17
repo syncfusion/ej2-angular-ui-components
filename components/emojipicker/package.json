@@ -1,0 +1,25 @@
+{
+	"name": "@syncfusion/ej2-angular-emoji-picker",
+	"version": "36.1.1",
+	"description": "Essential JS 2 EmojiPicker component for Angular",
+	"author": "Syncfusion Inc.",
+	"license": "SEE LICENSE IN license",
+	"schematics": "./schematics/collection.json",
+	"dependencies": {
+		"@syncfusion/ej2-base": "*",
+		"@syncfusion/ej2-angular-base": "*",
+		"@syncfusion/ej2-emoji-picker": "*"
+	},
+	"keywords": [
+		"angular-emoji-picker",
+		"angular-emojipicker"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/syncfusion/ej2-angular-ui-components.git"
+	},
+	"scripts": {
+		"build": "gulp build"
+	},
+	"sideEffects": true
+}

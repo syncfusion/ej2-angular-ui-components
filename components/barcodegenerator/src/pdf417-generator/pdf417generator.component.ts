@@ -4,8 +4,8 @@ import { PDF417Generator } from '@syncfusion/ej2-barcode-generator';
 
 
 
-export const inputs: string[] = ['backgroundColor','columns','compactionMode','displayText','enablePersistence','enableRtl','enableWebMcp','errorCorrectionLevel','foreColor','height','isCompact','locale','margin','mode','rowHeightRatio','rows','value','webMcpSettings','width'];
-export const outputs: string[] = ['beforeWebMcpToolExecute','invalid'];
+export const inputs: string[] = ['backgroundColor','columns','compactionMode','displayText','enablePersistence','enableRtl','errorCorrectionLevel','foreColor','height','isCompact','locale','margin','mode','rowHeightRatio','rows','sizeMode','value','width','xDimension'];
+export const outputs: string[] = ['invalid'];
 export const twoWays: string[] = [''];
 
 /**
@@ -28,7 +28,6 @@ export const twoWays: string[] = [''];
 export class PDF417GeneratorComponent extends PDF417Generator implements IComponentBase {
     public declare context : any;
     public declare tagObjects: any;
-	declare beforeWebMcpToolExecute: any;
 	public declare invalid: any;
 
 
@@ -37,12 +36,6 @@ export class PDF417GeneratorComponent extends PDF417Generator implements ICompon
         super();
         this.element = this.ngEle.nativeElement;
         this.injectedModules = this.injectedModules || [];
-        try {
-                let mod = this.injector.get('Barcode-GeneratorWebMcpBarcode');
-                if(this.injectedModules.indexOf(mod) === -1) {
-                    this.injectedModules.push(mod)
-                }
-            } catch { }
 
         this.registerEvents(outputs);
         this.addTwoWay.call(this, twoWays);

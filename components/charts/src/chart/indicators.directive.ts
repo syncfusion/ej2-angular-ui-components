@@ -81,7 +81,11 @@ export class IndicatorDirective extends ComplexBase<IndicatorDirective> {
      */
     public declare dashArray: any;
     /** 
-     * Specifies the data source for the series. It can be an array of JSON objects, or an instance of DataManager. 
+     * Specifies the data source for the series. It can be an array of JSON objects, an instance of DataManager, 
+     * or a column data source: an object whose properties are arrays of equal length, ideally typed arrays such as 
+     * `Float64Array`. Column data avoids one object per data point and is the fastest input for large data, 
+     * especially with the `Boost` module. The mapping names (`xName`, `yName`, `high`, `low`, `open`, `close`, 
+     * `volume`, `size`, `pointColorMapping`, `tooltipMappingName`) refer to the column names. NaN marks an empty point. 
      * 
      * @default ''
      */

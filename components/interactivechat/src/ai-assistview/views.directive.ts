@@ -1,6 +1,6 @@
-import { Directive, ViewContainerRef, ContentChildren } from '@angular/core';
+import { Directive, ViewContainerRef, ContentChildren, ContentChild } from '@angular/core';
 import { ComplexBase, ArrayBase, setValue } from '@syncfusion/ej2-angular-base';
-
+import { Template } from '@syncfusion/ej2-angular-base';
 
 
 let input: string[] = ['iconCss', 'name', 'type', 'viewTemplate'];
@@ -22,6 +22,7 @@ let outputs: string[] = [];
     outputs: outputs,
     standalone: true,
     queries: {
+        viewTemplate: new ContentChild('viewTemplate')
     }
 })
 export class ViewDirective extends ComplexBase<ViewDirective> {
@@ -37,27 +38,15 @@ export class ViewDirective extends ComplexBase<ViewDirective> {
      */
     public declare type: any;
     /** 
-     * Specifies the icon CSS for the assist view. 
-     * Represents the CSS class for the icon of the assist view.
-     * @default null
+     * Specifies a built-in icon name or icon CSS classes.
+     * @default ''
      */
     public declare iconCss: any;
     /** 
-     * Specifies the name of the assist view. 
-     * Represents the name displayed in the assist view.
+     * Specifies the navigation label.
      * @default ''
      */
     public declare name: any;
-    /** 
-     * Specifies the template for the view of the assist view. 
-     * Represents the template for rendering the view, which can be a string or a function.
-     * @default ''
-     * @angulartype string | object
-     * @reacttype string | function | JSX.Element
-     * @vuetype string | function
-     * @asptype string
-     */
-    public declare viewTemplate: any;
 
     constructor(private viewContainerRef:ViewContainerRef) {
         super();
@@ -66,6 +55,7 @@ export class ViewDirective extends ComplexBase<ViewDirective> {
         this.directivePropList = input;
     }
 }
+Template()(ViewDirective.prototype, 'viewTemplate');
 
 /**
  * View Array Directive

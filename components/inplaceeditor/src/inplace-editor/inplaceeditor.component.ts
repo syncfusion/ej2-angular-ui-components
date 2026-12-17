@@ -79,7 +79,19 @@ export class InPlaceEditorComponent extends InPlaceEditor implements IComponentB
                 }
             } catch { }
         try {
+                let mod = this.injector.get('InPlace-EditorDatePicker');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
                 let mod = this.injector.get('InPlace-EditorDateRangePicker');
+                if(this.injectedModules.indexOf(mod) === -1) {
+                    this.injectedModules.push(mod)
+                }
+            } catch { }
+        try {
+                let mod = this.injector.get('InPlace-EditorDateTimePicker');
                 if(this.injectedModules.indexOf(mod) === -1) {
                     this.injectedModules.push(mod)
                 }

@@ -6,7 +6,7 @@ import { AggregateColumnDirective, AggregateColumnsDirective } from './aggregate
 import { AggregateDirective, AggregatesDirective } from './aggregates.directive';
 import { GridComponent } from './grid.component';
 import { GridModule } from './grid.module';
-import {Filter, Page, Selection, Sort, Group, Reorder, RowDD, DetailRow, Toolbar, Aggregate, Search, VirtualScroll, Edit, Resize, ExcelExport, PdfExport, CommandColumn, ContextMenu, Freeze, ColumnMenu, ColumnChooser, ForeignKey, InfiniteScroll, LazyLoadGroup, DomVirtualization, Formula, AdvancedFilter, WebMcpGrid, Find, StatusBar, Highlight} from '@syncfusion/ej2-grids'
+import {Filter, Page, Selection, Sort, Group, Reorder, RowDD, DetailRow, Toolbar, Aggregate, Search, VirtualScroll, Edit, Resize, ExcelExport, PdfExport, CommandColumn, ContextMenu, Freeze, ColumnMenu, ColumnChooser, ForeignKey, InfiniteScroll, LazyLoadGroup, DomVirtualization, Formula, AdvancedFilter, Highlight, Find, StatusBar, SideBar, QueryFilter} from '@syncfusion/ej2-grids'
 
 
 export const FilterService: ValueProvider = { provide: 'GridsFilter', useValue: Filter};
@@ -36,10 +36,11 @@ export const LazyLoadGroupService: ValueProvider = { provide: 'GridsLazyLoadGrou
 export const DomVirtualizationService: ValueProvider = { provide: 'GridsDomVirtualization', useValue: DomVirtualization};
 export const FormulaService: ValueProvider = { provide: 'GridsFormula', useValue: Formula};
 export const AdvancedFilterService: ValueProvider = { provide: 'GridsAdvancedFilter', useValue: AdvancedFilter};
-export const WebMcpGridService: ValueProvider = { provide: 'GridsWebMcpGrid', useValue: WebMcpGrid};
+export const HighlightService: ValueProvider = { provide: 'GridsHighlight', useValue: Highlight};
 export const FindService: ValueProvider = { provide: 'GridsFind', useValue: Find};
 export const StatusBarService: ValueProvider = { provide: 'GridsStatusBar', useValue: StatusBar};
-export const HighlightService: ValueProvider = { provide: 'GridsHighlight', useValue: Highlight};
+export const SideBarService: ValueProvider = { provide: 'GridsSideBar', useValue: SideBar};
+export const QueryFilterService: ValueProvider = { provide: 'GridsQueryFilter', useValue: QueryFilter};
 
 /**
  * NgModule definition for the Grid component with providers.
@@ -77,10 +78,11 @@ export const HighlightService: ValueProvider = { provide: 'GridsHighlight', useV
         DomVirtualizationService,
         FormulaService,
         AdvancedFilterService,
-        WebMcpGridService,
+        HighlightService,
         FindService,
         StatusBarService,
-        HighlightService
+        SideBarService,
+        QueryFilterService
     ]
 })
 export class GridAllModule { }

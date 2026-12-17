@@ -303,7 +303,7 @@ export class ColumnDirective extends ComplexBase<ColumnDirective> {
     /** 
      * It is used to change display value with the given format and does not affect the original data. 
      * Gets the format from the user which can be standard or custom 
-     * [`number`](../../common/internationalization/#manipulating-numbers) 
+     * [`number`](../../common/internationalization#manipulating-numbers) 
      * and [`date`](../../common/internationalization/#manipulating-datetime) formats.
      * @default null
      * @asptype string

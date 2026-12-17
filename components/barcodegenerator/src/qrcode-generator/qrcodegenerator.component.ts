@@ -4,8 +4,8 @@ import { QRCodeGenerator } from '@syncfusion/ej2-barcode-generator';
 
 
 
-export const inputs: string[] = ['backgroundColor','displayText','enableGS1','enablePersistence','enableRtl','enableWebMcp','errorCorrectionLevel','foreColor','height','locale','logo','margin','mode','value','version','webMcpSettings','width','xDimension'];
-export const outputs: string[] = ['beforeWebMcpToolExecute','invalid'];
+export const inputs: string[] = ['backgroundColor','displayText','enableGS1','enablePersistence','enableRtl','errorCorrectionLevel','foreColor','height','locale','logo','margin','mode','sizeMode','value','version','width','xDimension'];
+export const outputs: string[] = ['invalid'];
 export const twoWays: string[] = [''];
 
 /**
@@ -28,7 +28,6 @@ export const twoWays: string[] = [''];
 export class QRCodeGeneratorComponent extends QRCodeGenerator implements IComponentBase {
     public declare context : any;
     public declare tagObjects: any;
-	declare beforeWebMcpToolExecute: any;
 	public declare invalid: any;
 
 
@@ -37,12 +36,6 @@ export class QRCodeGeneratorComponent extends QRCodeGenerator implements ICompon
         super();
         this.element = this.ngEle.nativeElement;
         this.injectedModules = this.injectedModules || [];
-        try {
-                let mod = this.injector.get('Barcode-GeneratorWebMcpBarcode');
-                if(this.injectedModules.indexOf(mod) === -1) {
-                    this.injectedModules.push(mod)
-                }
-            } catch { }
 
         this.registerEvents(outputs);
         this.addTwoWay.call(this, twoWays);

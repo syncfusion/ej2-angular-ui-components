@@ -6,8 +6,9 @@ import { ColumnsDirective } from './columns.directive';
 import { RangesDirective } from './ranges.directive';
 import { ConditionalFormatsDirective } from './conditionalformats.directive';
 import { FormControlsDirective } from './formcontrols.directive';
+import { ShapesDirective } from './shapes.directive';
 
-let input: string[] = ['activeCell', 'colCount', 'columns', 'conditionalFormats', 'formControls', 'frozenColumns', 'frozenRows', 'index', 'isProtected', 'name', 'paneTopLeftCell', 'password', 'protectSettings', 'ranges', 'rowCount', 'rows', 'selectedRange', 'showGridLines', 'showHeaders', 'standardHeight', 'state', 'topLeftCell', 'usedRange'];
+let input: string[] = ['activeCell', 'colCount', 'columns', 'conditionalFormats', 'formControls', 'frozenColumns', 'frozenRows', 'index', 'isProtected', 'name', 'paneTopLeftCell', 'password', 'protectSettings', 'ranges', 'rowCount', 'rows', 'selectedRange', 'shapes', 'showGridLines', 'showHeaders', 'standardHeight', 'state', 'topLeftCell', 'usedRange'];
 let outputs: string[] = [];
 /**
  * `e-sheet` directive represent a sheet of the Angular Spreadsheet.
@@ -31,7 +32,8 @@ let outputs: string[] = [];
         childColumns: new ContentChild(ColumnsDirective),
         childRanges: new ContentChild(RangesDirective),
         childConditionalFormats: new ContentChild(ConditionalFormatsDirective),
-        childFormControls: new ContentChild(FormControlsDirective)
+        childFormControls: new ContentChild(FormControlsDirective),
+        childShapes: new ContentChild(ShapesDirective)
     }
 })
 export class SheetDirective extends ComplexBase<SheetDirective> {
@@ -42,7 +44,8 @@ export class SheetDirective extends ComplexBase<SheetDirective> {
     public declare childRanges: any;
     public declare childConditionalFormats: any;
     public declare childFormControls: any;
-    public tags: string[] = ['rows', 'columns', 'ranges', 'conditionalFormats', 'formControls'];
+    public declare childShapes: any;
+    public tags: string[] = ['rows', 'columns', 'ranges', 'conditionalFormats', 'formControls', 'shapes'];
     /** 
      * Specifies active cell within `selectedRange` in the sheet.
      * @default 'A1'
@@ -134,6 +137,11 @@ export class SheetDirective extends ComplexBase<SheetDirective> {
      * @default 'A1:A1'
      */
     public declare selectedRange: any;
+    /** 
+     * Specifies the collection of shapes for the sheet.
+     * @default []
+     */
+    public declare shapes: any;
     /** 
      * Specifies to show / hide grid lines in the sheet.
      * @default true
