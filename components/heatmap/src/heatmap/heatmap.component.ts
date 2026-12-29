@@ -4,8 +4,8 @@ import { HeatMap } from '@syncfusion/ej2-heatmap';
 
 
 
-export const inputs: string[] = ['allowSelection','backgroundColor','cellSettings','dataSource','dataSourceSettings','enableHtmlSanitizer','enableMultiSelect','enablePersistence','enableRtl','height','legendSettings','locale','margin','paletteSettings','renderingMode','showTooltip','theme','titleSettings','tooltipSettings','width','xAxis','yAxis'];
-export const outputs: string[] = ['cellClick','cellDoubleClick','cellRender','cellSelected','created','legendRender','load','loaded','resized','tooltipRender'];
+export const inputs: string[] = ['allowSelection','backgroundColor','cellSettings','dataSource','dataSourceSettings','enableHtmlSanitizer','enableMultiSelect','enablePersistence','enableRtl','height','legendSettings','locale','margin','paletteSettings','renderingMode','scrollSettings','showTooltip','theme','titleSettings','tooltipSettings','width','xAxis','yAxis'];
+export const outputs: string[] = ['cellClick','cellDoubleClick','cellRender','cellSelected','created','legendRender','load','loaded','resized','scrollChanged','scrollEnd','scrollStart','tooltipRender'];
 export const twoWays: string[] = [''];
 
 /**
@@ -38,6 +38,9 @@ export class HeatMapComponent extends HeatMap implements IComponentBase {
 	declare load: any;
 	declare loaded: any;
 	declare resized: any;
+	declare scrollChanged: any;
+	declare scrollEnd: any;
+	declare scrollStart: any;
 	public declare tooltipRender: any;
 
     public tags: string[] = [''];

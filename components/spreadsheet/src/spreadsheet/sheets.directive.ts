@@ -8,7 +8,7 @@ import { ConditionalFormatsDirective } from './conditionalformats.directive';
 import { FormControlsDirective } from './formcontrols.directive';
 import { ShapesDirective } from './shapes.directive';
 
-let input: string[] = ['activeCell', 'colCount', 'columns', 'conditionalFormats', 'formControls', 'frozenColumns', 'frozenRows', 'index', 'isProtected', 'name', 'paneTopLeftCell', 'password', 'protectSettings', 'ranges', 'rowCount', 'rows', 'selectedRange', 'shapes', 'showGridLines', 'showHeaders', 'standardHeight', 'state', 'topLeftCell', 'usedRange'];
+let input: string[] = ['activeCell', 'colCount', 'columns', 'conditionalFormats', 'formControls', 'frozenColumns', 'frozenRows', 'index', 'isProtected', 'isReadOnly', 'name', 'paneTopLeftCell', 'password', 'protectSettings', 'ranges', 'rowCount', 'rows', 'selectedRange', 'shapes', 'showGridLines', 'showHeaders', 'standardHeight', 'state', 'topLeftCell', 'usedRange', 'zoomFactor'];
 let outputs: string[] = [];
 /**
  * `e-sheet` directive represent a sheet of the Angular Spreadsheet.
@@ -96,6 +96,12 @@ export class SheetDirective extends ComplexBase<SheetDirective> {
      */
     public declare isProtected: any;
     /** 
+     * Specifies whether the sheet is read-only. When `true`, user-initiated editing in the sheet is blocked. 
+     * The `actionBegin` event can override this per action through its `isReadOnly` argument.
+     * @default false
+     */
+    public declare isReadOnly: any;
+    /** 
      * Specifies the name of the sheet, the name will show in the sheet tabs.
      * @default ''
      */
@@ -174,6 +180,12 @@ export class SheetDirective extends ComplexBase<SheetDirective> {
      * @default { rowIndex: 0, colIndex: 0 }
      */
     public declare usedRange: any;
+    /** 
+     * Specifies the zoom factor applied to the sheet. 
+     * The value must be between 0.25 (25%) and 4 (400%).
+     * @default 1
+     */
+    public declare zoomFactor: any;
 
     constructor(private viewContainerRef:ViewContainerRef) {
         super();

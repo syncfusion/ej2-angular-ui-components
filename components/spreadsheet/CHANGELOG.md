@@ -2,13 +2,13 @@
 
 ## [Unreleased]
 
-## 36.1.30 (2026-12-23)
+## 36.1.32 (2026-12-29)
 
 ### Spreadsheet
 
 #### Bug fixes
 
-- `#I893653` - Issue with "the copy indicator persisting after replacing sheets when the copied sheet is removed" has been resolved.
+- `#I901481` - Issue with "`NPV` formula returning incorrect results when passing multiple cell ranges as the cash flow argument" has been resolved.
 
 ## 35.1.46 (2026-11-11)
 
@@ -1447,7 +1447,15 @@ The Spreadsheet is an user interactive component to organize and analyze data in
 - **Save:** Provides option to save spreadsheet data as excel file.
 - **RTL:** Provides right-to-left mode which aligns content in the spreadsheet component from right to left.
 - **Localization:** Provides inherent support to localize the UI.
-- **Accessibility:** Provides with built-in accessibility support which helps to access all the spreadsheet component features using the keyboard, screen readers, or other assistive technology devices.## 36.1.28 (2026-12-17)
+- **Accessibility:** Provides with built-in accessibility support which helps to access all the spreadsheet component features using the keyboard, screen readers, or other assistive technology devices.## 36.1.30 (2026-12-23)
+
+### Spreadsheet
+
+#### Bug fixes
+
+- `#I893653` - Issue with "the copy indicator persisting after replacing sheets when the copied sheet is removed" has been resolved.
+
+## 36.1.28 (2026-12-17)
 
 ### Spreadsheet
 
